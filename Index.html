@@ -11,7 +11,6 @@
     <!-- METADATA (Viral Sharing) -->
     <meta property="og:title" content="🌹 Ek Special Rose Aapke Liye! Click karke dekhein..." />
     <meta property="og:description" content="Happy Rose Day! Kisi khaas ne aapke liye dil se ek paigaam bheja hai." />
-    <!-- Placeholder image for link preview -->
     <meta property="og:image" content="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop" />
     <meta property="og:type" content="website" />
 
@@ -92,10 +91,10 @@
             margin-bottom: 15px;
         }
 
-        /* AD WRAPPER (To handle mobile sizing) */
+        /* AD WRAPPER */
         .ad-wrapper {
             width: 100%;
-            overflow: hidden; /* Prevents scrollbars on small screens */
+            overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -122,18 +121,26 @@
             object-fit: cover;
         }
 
-        /* QUOTES */
-        .quote-box {
+        /* SPECIAL SHAYARI BOX */
+        .shayari-box {
             background: rgba(255, 255, 255, 0.8);
-            padding: 15px;
-            border-radius: 12px;
+            padding: 20px;
+            border-radius: 15px;
             margin: 15px 0;
-            border-left: 5px solid var(--pink);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            text-align: left;
-            transition: transform 0.2s;
+            border: 1px solid #ffccd5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
         }
-        .quote-box p { margin: 0; font-weight: 500; font-size: 0.95rem; }
+        
+        .shayari-box p {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #d81b60;
+            line-height: 1.6;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem; /* Slightly larger for impact */
+        }
 
         /* INPUT SECTION */
         .name-section {
@@ -192,7 +199,7 @@
 
     <div class="container">
         
-        <!-- ADSTERRA AD 1 (TOP - Above Header) -->
+        <!-- ADSTERRA AD 1 (TOP) -->
         <div class="ad-wrapper">
             <script>
                 atOptions = {
@@ -217,17 +224,9 @@
             <img src="rose.png" alt="Beautiful Rose" onerror="this.style.display='none'">
         </div>
 
-        <!-- Quotes Section -->
-        <div class="quotes-container">
-            <div class="quote-box">
-                <p>❤️ "Bade hi chupke se bheja tha mere mehboob ne ek gulaab, Kambakht khushboo ne saare shehar mein hungama kar diya."</p>
-            </div>
-            <div class="quote-box">
-                <p>🌹 "Aap milte nahi Roz-Roz, Magar yaad aate hain har Roz, Isliye bheja hai maine ye Red Rose!"</p>
-            </div>
-            <div class="quote-box">
-                <p>✨ "Rishton ki mehak gulaab jaisi ho, Har pal khushi aapke paas aisi ho."</p>
-            </div>
+        <!-- SPECIAL SHAYARI SECTION (Replaced old quotes) -->
+        <div class="shayari-box">
+            <p>“Kabhi-kabhi bina kisi wajah ke bhi,<br>kisi ko yaad kar lena hi kaafi hota hai.” 🌹</p>
         </div>
 
         <!-- INPUT NAME & SHARE SECTION -->
@@ -298,7 +297,7 @@
                 return;
             }
 
-            // Updated Message
+            // Updated Message Logic
             var msg = `*${name}* ki taraf se aapko *Happy Rose Day!* 🌹\n\nAur aapke chahne walon ko bhi Happy Rose Day! ❤️\n\n👇 Jaldi click karke dekho:\n${currentURL}`;
 
             var encodedMsg = encodeURIComponent(msg);
