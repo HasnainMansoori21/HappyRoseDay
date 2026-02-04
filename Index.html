@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌹 Happy Rose Day! Surprise Inside 🌹</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- METADATA (Viral Sharing) -->
+    <meta property="og:title" content="🌹 Ek Special Rose Aapke Liye! Click karke dekhein..." />
+    <meta property="og:description" content="Happy Rose Day! Kisi khaas ne aapke liye dil se ek paigaam bheja hai." />
+    <!-- Placeholder image for link preview -->
+    <meta property="og:image" content="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop" />
+    <meta property="og:type" content="website" />
+
+    <style>
+        /* --- STYLISH CSS & ANIMATIONS --- */
+        :root {
+            --primary: #d32f2f;
+            --pink: #ff4081;
+            --glass: rgba(255, 255, 255, 0.90);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            margin: 0;
+            padding: 0;
+            color: #444;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-x: hidden;
+        }
+
+        /* FALLING ROSES CONTAINER */
+        #rose-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .falling-rose {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            margin: 10px;
+            background: var(--glass);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        /* HEADER */
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: var(--primary);
+            margin: 5px 0;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        /* AD WRAPPER (To handle mobile sizing) */
+        .ad-wrapper {
+            width: 100%;
+            overflow: hidden; /* Prevents scrollbars on small screens */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.5);
+            padding: 5px 0;
+            border-radius: 10px;
+        }
+
+        /* IMAGE HEADER (Rose.png) */
+        .header-image-box {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #fff;
+        }
+
+        .header-image-box img {
+            width: 100%;
+            display: block;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* QUOTES */
+        .quote-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 5px solid var(--pink);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-align: left;
+            transition: transform 0.2s;
+        }
+        .quote-box p { margin: 0; font-weight: 500; font-size: 0.95rem; }
+
+        /* INPUT SECTION */
+        .name-section {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+            border: 2px dashed #ff80ab;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.1);
+        }
+
+        .name-section h3 { color: var(--primary); margin-top: 0; font-size: 1.2rem; }
+
+        input[type="text"] {
+            width: 85%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            text-align: center;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+            background: #f9f9f9;
+        }
+        input[type="text"]:focus { border-color: var(--pink); background: #fff; }
+
+        /* BUTTONS */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-whatsapp { background: linear-gradient(45deg, #25D366, #128C7E); }
+        .btn-facebook { background: linear-gradient(45deg, #1877F2, #105cb6); }
+
+        @keyframes heartbeat { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        .footer-text { font-size: 0.75rem; color: #888; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Falling Roses Animation Container -->
+    <div id="rose-container"></div>
+
+    <div class="container">
+        
+        <!-- ADSTERRA AD 1 (TOP - Above Header) -->
+        <div class="ad-wrapper">
+            <script>
+                atOptions = {
+                    'key' : 'f57270f387f6ed15f0f693812bf5fbef',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/f57270f387f6ed15f0f693812bf5fbef/invoke.js"></script>
+        </div>
+
+        <!-- Header Title -->
+        <div class="header">
+            <h1 id="pageTitle">Happy Rose Day</h1>
+            <p>"Phoolon se zyada khubsurat ho tum,<br>Isliye ye Rose sirf tumhare liye."</p>
+        </div>
+
+        <!-- HEADER IMAGE (rose.png) -->
+        <div class="header-image-box">
+            <img src="rose.png" alt="Beautiful Rose" onerror="this.style.display='none'">
+        </div>
+
+        <!-- Quotes Section -->
+        <div class="quotes-container">
+            <div class="quote-box">
+                <p>❤️ "Bade hi chupke se bheja tha mere mehboob ne ek gulaab, Kambakht khushboo ne saare shehar mein hungama kar diya."</p>
+            </div>
+            <div class="quote-box">
+                <p>🌹 "Aap milte nahi Roz-Roz, Magar yaad aate hain har Roz, Isliye bheja hai maine ye Red Rose!"</p>
+            </div>
+            <div class="quote-box">
+                <p>✨ "Rishton ki mehak gulaab jaisi ho, Har pal khushi aapke paas aisi ho."</p>
+            </div>
+        </div>
+
+        <!-- INPUT NAME & SHARE SECTION -->
+        <div class="name-section">
+            <h3>👇 Apna Naam Likhein 👇</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 10px; color:#555;">Naam likhkar 'Share' dabayein, jisse sabko pata chale ye rose kisne bheja!</p>
+            
+            <input type="text" id="userName" placeholder="Yahan naam likhein (Eg. Rahul)" />
+
+            <!-- Dynamic WhatsApp Button -->
+            <button class="btn btn-whatsapp" onclick="shareOnWhatsapp()">
+                👉 Share on WhatsApp 🌹
+            </button>
+
+            <!-- Facebook Button -->
+            <button class="btn btn-facebook" onclick="shareOnFacebook()">
+                f Share on Facebook
+            </button>
+        </div>
+
+        <!-- ADSTERRA AD 2 (Footer) -->
+        <div class="ad-wrapper">
+            <script>
+                atOptions = {
+                    'key' : 'f57270f387f6ed15f0f693812bf5fbef',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/f57270f387f6ed15f0f693812bf5fbef/invoke.js"></script>
+        </div>
+
+        <p class="footer-text">Made with ❤️ | Spread the Love</p>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. AUTOMATIC URL DETECTION
+        var currentURL = window.location.href.split('?')[0]; 
+
+        // 2. FALLING ROSES ANIMATION
+        function createRose() {
+            const rose = document.createElement('div');
+            rose.classList.add('falling-rose');
+            rose.innerHTML = '🌹'; 
+            rose.style.left = Math.random() * 100 + 'vw';
+            rose.style.animationDuration = Math.random() * 3 + 2 + 's'; 
+            rose.style.fontSize = Math.random() * 20 + 20 + 'px'; 
+            
+            document.getElementById('rose-container').appendChild(rose);
+
+            setTimeout(() => {
+                rose.remove();
+            }, 5000);
+        }
+        setInterval(createRose, 300);
+
+        // 3. WHATSAPP SHARE LOGIC
+        function shareOnWhatsapp() {
+            var name = document.getElementById("userName").value.trim();
+            
+            if (name === "") {
+                alert("Please pehle apna naam likhein! 🌹");
+                document.getElementById("userName").focus();
+                return;
+            }
+
+            // Updated Message
+            var msg = `*${name}* ki taraf se aapko *Happy Rose Day!* 🌹\n\nAur aapke chahne walon ko bhi Happy Rose Day! ❤️\n\n👇 Jaldi click karke dekho:\n${currentURL}`;
+
+            var encodedMsg = encodeURIComponent(msg);
+            var waLink = `https://wa.me/?text=${encodedMsg}`;
+            
+            window.open(waLink, '_blank');
+        }
+
+        // 4. FACEBOOK SHARE LOGIC
+        function shareOnFacebook() {
+            var fbLink = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentURL)}`;
+            window.open(fbLink, '_blank');
+        }
+
+        // Title Update from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const senderName = urlParams.get('n');
+        if (senderName) {
+            document.getElementById('pageTitle').innerText = "Rose from " + senderName + " 🌹";
+        }
+    </script>
+
+</body>
+</html>
